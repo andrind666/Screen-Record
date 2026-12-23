@@ -1,89 +1,74 @@
-name: Android Release APK
+name: Build Signed APK
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-      - master
-    tags:
-      - 'v*'
-
-permissions:
-  contents: write
-
-env:
-  JAVA_VERSION: '17'
-  APK_PATH: app/build/outputs/apk/release/app-release.apk
+workflow_dispatch:
+push:
+branches:
+- main
 
 jobs:
-  build-release:
-    name: Build signed release APK
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+build:
+runs-on: ubuntu-latest
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
+steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+  - name: Setup JDK 17
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: 17
 
-      - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+  - name: Setup Gradle
+    uses: gradle/actions/setup-gradle@v4
 
-      - name: Prepare release signing key
-        shell: bash
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          STORE_PASSWORD_SECRET: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD_SECRET: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [[ -n "${KEYSTORE_BASE64:-}" ]]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
-            STORE_PASSWORD="$STORE_PASSWORD_SECRET"
-            KEY_PASSWORD="${KEY_PASSWORD_SECRET:-$STORE_PASSWORD_SECRET}"
-          else
-            echo "No persistent signing key secrets found; generating a temporary key for this build."
-            STORE_PASSWORD="$(openssl rand -hex 16)"
-            KEY_PASSWORD="$STORE_PASSWORD"
-            keytool -genkeypair -v \
-              -keystore "$RUNNER_TEMP/upload-key.jks" \
-              -storepass "$STORE_PASSWORD" \
-              -keypass "$KEY_PASSWORD" \
-              -alias upload \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=DHRY Screen Recorder, OU=Android, O=DHRY, L=Unknown, S=Unknown, C=ID"
-          fi
-          echo "KEYSTORE_PATH=$RUNNER_TEMP/upload-key.jks" >> "$GITHUB_ENV"
-          echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+  - name: Setup Android SDK
+    uses: android-actions/setup-android@v3
 
-      - name: Make Gradle wrapper executable
-        run: chmod +x ./gradlew
+  - name: Install Android SDK
+    run: |
+      sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;35.0.0"
 
-      - name: Build release APK
-        run: ./gradlew --no-daemon --stacktrace assembleRelease
+  - name: Decode Release Keystore
+    env:
+      KEYSTORE_BASE64: ${{ secrets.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 }}
+    run: |
+      echo "$KEYSTORE_BASE64" | base64 --decode > "$GITHUB_WORKSPACE/release.key"
 
-      - name: Verify APK exists
-        run: test -s "$APK_PATH"
+  - name: Build Release APK
+    env:
+      STORE_PASSWORD: ${{ secrets.dhry666 }}
+      KEY_PASSWORD: ${{ secrets.dhry666 }}
+      KEY_ALIAS: ${{ secrets.release }}
+    run: |
+      chmod +x ./gradlew
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dhry-screen-recorder-release
-          path: ${{ env.APK_PATH }}
-          if-no-files-found: error
-          retention-days: 30
+      ./gradlew assembleRelease \
+        -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.key" \
+        -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
+        -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+        -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
+        --no-daemon
 
-      - name: Attach APK to GitHub Release (tag only)
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: ${{ env.APK_PATH }}
-          generate_release_notes: true
+  - name: Verify APK Signature
+    run: |
+      APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+
+      if [ -z "$APK" ]; then
+        echo "APK not found!"
+        exit 1
+      fi
+
+      $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose "$APK"
+
+  - name: Upload Release APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: FastScreenRecord-release
+      path: app/build/outputs/apk/release/*.apk
+      if-no-files-found: error
+
+  - name: Cleanup Keystore
+    if: always()
+    run: rm -f "$GITHUB_WORKSPACE/release.key"
