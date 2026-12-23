@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">Fast ScreenRecord</string>
+    <string name="tile_label">Screen Record</string>
+    <string name="tile_subtitle_idle">Siap rekam</string>
+    <string name="tile_subtitle_recording">Merekam…</string>
+
+    <string name="app_subtitle">Hardware H.264 • 60 fps • Tanpa Floating Button</string>
+    <string name="status_ready">SIAP</string>
+    <string name="status_recording">MEREKAM</string>
+
+    <string name="section_qs_title">Kontrol Quick Settings Tile</string>
+    <string name="section_qs_desc">Tarik panel atas (sejajar Wi-Fi, Data, dan Bluetooth), lalu ketuk tombol Screen Record untuk mulai atau berhenti tanpa menghalangi layar.</string>
+    <string name="btn_add_tile">Pasang ke Panel Cepat</string>
+    <string name="btn_tile_added">Tile sudah terpasang</string>
+    <string name="btn_tile_added_toast">Tile berhasil ditambahkan ke panel cepat.</string>
+    <string name="btn_tile_hint_toast">Tarik panel notifikasi atas, ketuk Edit, lalu seret tile Screen Record.</string>
+    <string name="btn_start_now">Mulai Rekam</string>
+    <string name="btn_stop_now">Stop Rekam</string>
+
+    <string name="section_resolution">Resolusi Video (60 fps)</string>
+    <string name="res_720p_title">720p (HD) — 8 Mbps</string>
+    <string name="res_720p_desc">Sangat ringan &amp; bebas lag untuk game berat</string>
+    <string name="res_1080p_title">1080p (Full HD) — 14 Mbps</string>
+    <string name="res_1080p_desc">Lebih tajam • ukuran file lebih besar</string>
+    <string name="resolution_note">Orientasi otomatis mengikuti layar (portrait/landscape) dan dimensi selalu dibulatkan ke angka genap.</string>
+
+    <string name="section_audio">Sumber Audio</string>
+    <string name="audio_none_title">Tanpa Suara</string>
+    <string name="audio_none_desc">Video saja • beban CPU paling rendah</string>
+    <string name="audio_mic_title">Mikrofon</string>
+    <string name="audio_mic_desc">AAC 128 kbps • cocok untuk voice-over</string>
+    <string name="audio_internal_title">Suara Internal (Game)</string>
+    <string name="audio_internal_desc">AAC 128 kbps • Android 10+ (AudioPlaybackCapture)</string>
+    <string name="audio_internal_disabled_desc">Tidak didukung di Android 9 — otomatis memakai Mikrofon</string>
+
+    <string name="section_permissions">Izin &amp; Penyimpanan</string>
+    <string name="storage_path_label">Folder Output</string>
+    <string name="storage_path_value">Movies/ScreenRecord (.mp4)</string>
+    <string name="perm_mic_label">Mikrofon / Audio Internal</string>
+    <string name="perm_notif_label">Notifikasi (Tombol STOP)</string>
+    <string name="perm_storage_label">Penyimpanan (Android 9)</string>
+    <string name="perm_granted">Diizinkan</string>
+    <string name="perm_denied">Belum</string>
+    <string name="btn_request_permissions">Minta Izin</string>
+    <string name="all_permissions_granted">Semua izin siap digunakan.</string>
+
+    <string name="notif_channel_name">Perekaman Layar</string>
+    <string name="notif_channel_desc">Notifikasi ringan dengan tombol STOP selama perekaman berlangsung</string>
+    <string name="notif_recording_title">Merekam layar…</string>
+    <string name="notif_recording_text_format">%1$s • 60 fps • %2$s</string>
+    <string name="notif_action_stop">STOP</string>
+    <string name="notif_saved_title">Rekaman tersimpan</string>
+    <string name="notif_saved_text">Tersimpan di Movies/ScreenRecord</string>
+
+    <string name="toast_recording_started">Perekaman dimulai</string>
+    <string name="toast_recording_saved">Tersimpan di Movies/ScreenRecord</string>
+    <string name="toast_recording_error">Gagal memulai perekaman layar.</string>
+    <string name="toast_permission_denied">Izin perekaman layar dibatalkan.</string>
+    <string name="toast_audio_fallback_mic">Android 9: suara internal otomatis dialihkan ke Mikrofon.</string>
+    <string name="toast_audio_fallback_mute">Izin mikrofon belum aktif, merekam tanpa suara.</string>
+    <string name="toast_storage_permission_required">Berikan izin penyimpanan terlebih dahulu untuk Android 9.</string>
+
+    <string name="cd_app_icon">Ikon Fast ScreenRecord</string>
+</resources>

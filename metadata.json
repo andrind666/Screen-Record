@@ -1,0 +1,6 @@
+{
+  "name": "Fast ScreenRecord",
+  "description": "Aplikasi perekam layar ultra-ringan dengan kontrol Quick Settings Tile, hardware encoding H.264 60fps, dan dukungan suara internal Android 10+.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
